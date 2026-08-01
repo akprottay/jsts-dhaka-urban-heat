@@ -3,7 +3,7 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status: Under Review](https://img.shields.io/badge/Status-Under%20Review-orange.svg)]()
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21739014.svg)](https://doi.org/10.5281/zenodo.21739014)
 
 > **Ahad Kanak Prottay**
 > Urban and Rural Planning Discipline, Khulna University, Bangladesh
@@ -61,13 +61,13 @@ jsts-dhaka-urban-heat/
 │
 ├── shapefiles/
 │   └── Ward/                          # Dhaka City Corporation 86-ward boundary
-│       ├── Ward.shp / .shx / .dbf / .prj / .cpg
+│       └── Ward.shp / .shx / .dbf / .prj / .cpg
 │
 ├── README.md
 └── .gitignore
 ```
 
-> **Note:** The `data/` folder (raw GeoTIFF exports, processed NumPy arrays, trained model files) is archived separately on Zenodo due to file size. See the **Data** section below.
+> **Note:** The `data/` folder (raw GeoTIFF exports, processed NumPy arrays, trained model files) is archived on Zenodo. See the **Data** section below.
 
 ---
 
@@ -153,11 +153,11 @@ pip install numpy pandas geopandas rasterio scikit-learn xgboost torch shap scip
 
 ## Data
 
-Large files (raw GeoTIFFs, NumPy arrays, trained models) are archived on Zenodo:
+Large files (raw GeoTIFF exports, NumPy arrays, trained models) are archived on Zenodo:
 
-**https://doi.org/10.5281/zenodo.XXXXXXX**
+**https://doi.org/10.5281/zenodo.21739014**
 
-Download and place the Zenodo files as follows before running the notebooks:
+Download and extract `data.zip` from Zenodo and place the contents as follows before running the notebooks:
 
 ```
 data/
@@ -196,19 +196,23 @@ data/
    ```bash
    git clone https://github.com/akprottay/jsts-dhaka-urban-heat.git
    ```
+
 2. Install dependencies
    ```bash
    pip install numpy pandas geopandas rasterio scikit-learn xgboost torch shap scipy matplotlib esda libpysal scikit-optimize
    ```
-3. Download the data archive from Zenodo and place files as shown above
+
+3. Download `data.zip` from [Zenodo](https://doi.org/10.5281/zenodo.21739014), extract, and place files as shown above
+
 4. Run the GEE script (`gee_scripts/01 full stack export.js`) in [Google Earth Engine](https://code.earthengine.google.com/) — or skip this step if using the pre-exported raster from Zenodo
+
 5. Run notebooks **01 through 08** in order
 
 ---
 
 ## Feature Index Reference
 
-The dominant driver rasters (`dominant_driver_jacobian.tif`, `dominant_driver_shap.tif`) store integer values 0–10 corresponding to:
+The dominant driver rasters (`dominant_driver_jacobian.tif`, `dominant_driver_shap.tif`) store integer values 0–10:
 
 | Index | Feature | Description |
 |---|---|---|
@@ -230,7 +234,7 @@ The dominant driver rasters (`dominant_driver_jacobian.tif`, `dominant_driver_sh
 
 > Prottay, A. K. (under review). Spatial Heterogeneity of Urban Thermal Sensitivity: A Jacobian-Based Comparison with TreeSHAP Attribution in Dhaka City Corporation, Bangladesh. *Environmental Research Letters*.
 
-This repository and citation will be updated with the full DOI upon acceptance.
+> Prottay, A. K. (2025). Data and Code Archive: Spatial Heterogeneity of Urban Thermal Sensitivity — JSTS Framework, Dhaka City Corporation, Bangladesh [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.21739014
 
 ---
 
