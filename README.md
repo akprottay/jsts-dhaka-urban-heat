@@ -3,117 +3,77 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status: Under Review](https://img.shields.io/badge/Status-Under%20Review-orange.svg)]()
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 
-> **Ahad Kanak Prottay**  
-> Urban and Rural Planning Discipline, Khulna University, Bangladesh  
-> ORCID: [0009-0000-6265-5190](https://orcid.org/0009-0000-6265-5190)  
+> **Ahad Kanak Prottay**
+> Urban and Rural Planning Discipline, Khulna University, Bangladesh
+> ORCID: [0009-0000-6265-5190](https://orcid.org/0009-0000-6265-5190)
 > Email: murp250410@ku.ac.bd
 
 ---
 
 ## Overview
 
-This repository contains the complete analytical pipeline, processed data, and publication-quality figures for the paper submitted to **Environmental Research Letters (IOP Publishing, Q1)**.
+This repository contains the complete analytical pipeline for the paper submitted to **Environmental Research Letters (IOP Publishing, Q1)**. The study introduces the **Jacobian-based Spatial Thermal Sensitivity (JSTS) framework**, which compares pixel-level MLP backpropagation gradient sensitivity with XGBoost TreeSHAP distributional attribution for urban land surface temperature (LST) driver identification across Dhaka City Corporation, Bangladesh.
 
-The study introduces the **Jacobian-based Spatial Thermal Sensitivity (JSTS) framework**, which compares pixel-level gradient sensitivity maps derived from MLP backpropagation with TreeSHAP distributional attribution maps for urban land surface temperature (LST) driver identification across Dhaka City Corporation (DCC), Bangladesh.
+### Principal Finding
 
-### Key Finding
-
-Jacobian and TreeSHAP dominant driver maps **disagreed in 76.0% of pixels** (257,404 of 338,688) despite models with nearly identical predictive performance (XGBoost R² = 0.421, MLP R² = 0.405). Disagreement zones were significantly spatially clustered (Global Moran's I = 0.093, p = 0.001), indicating that interpretation method choice produces spatially structured divergence rather than random noise.
+Jacobian and TreeSHAP dominant driver maps **disagreed in 76.0% of 338,688 analysis pixels** despite models with nearly identical predictive performance (XGBoost R² = 0.421, MLP R² = 0.405). Disagreement zones were significantly spatially clustered (Global Moran's I = 0.093, p = 0.001), confirming that interpretation method choice produces spatially structured — not random — divergence in urban thermal attribution.
 
 ---
 
-## Repository Structure
+## Repository Contents
 
 ```
 jsts-dhaka-urban-heat/
 │
-├── notebooks/                        # Analysis pipeline (run in order)
-│   ├── 01_osm_preprocessing.ipynb    # OSM building and road preprocessing
-│   ├── 02_data_preparation.ipynb     # GEE export, VIF screening, feature selection
-│   ├── 03_model_training.ipynb       # XGBoost Bayesian optimisation, spatial CV
-│   ├── 03b_mlp_training.ipynb        # MLP training, spatial CV
-│   ├── 04_jacobian_computation.ipynb # MLP backpropagation Jacobian
-│   ├── 05_shap_computation.ipynb     # TreeSHAP computation
-│   ├── 06_comparison_analysis.ipynb  # Disagreement, Moran's I, cooling potential
-│   ├── 07_spatial_analysis.ipynb     # Kruskal-Wallis, directional validation
-│   └── 08_sensitivity_analysis.ipynb # Robustness across feature subsets
+├── notebooks/                         # Analysis pipeline — run in order
+│   ├── 01_osm_preprocessing.ipynb     # OSM building and road preprocessing
+│   ├── 02_data_preparation.ipynb      # GEE export, VIF screening, feature selection
+│   ├── 03_model_training.ipynb        # XGBoost Bayesian optimisation, spatial CV
+│   ├── 03b_mlp_training.ipynb         # MLP training, spatial CV
+│   ├── 04_jacobian_computation.ipynb  # MLP backpropagation Jacobian
+│   ├── 05_shap_computation.ipynb      # TreeSHAP computation
+│   ├── 06_comparison_analysis.ipynb   # Disagreement, Moran's I, cooling potential
+│   ├── 07_spatial_analysis.ipynb      # Kruskal-Wallis, directional validation
+│   └── 08_sensitivity_analysis.ipynb  # Robustness across feature subsets
 │
 ├── gee_scripts/
-│   └── 02 full stack export.js       # Google Earth Engine export script
-│
-├── data/
-│   ├── processed/                    # Pipeline outputs (CSVs, NPY, models)
-│   │   ├── dhaka_analysis_df.csv
-│   │   ├── dhaka_analysis_df_scaled.csv
-│   │   ├── dhaka_validation_df.csv
-│   │   ├── spatial_blocks.csv
-│   │   ├── jacobian_df.csv
-│   │   ├── shap_df.csv
-│   │   ├── zone_statistics.csv
-│   │   ├── sensitivity_results.csv
-│   │   ├── jacobian_matrix.npy       # (338,688 × 11) Jacobian values
-│   │   ├── shap_matrix.npy           # (338,688 × 11) SHAP values
-│   │   ├── dominant_driver_jacobian.npy
-│   │   ├── dominant_driver_shap.npy
-│   │   ├── disagreement_map.npy
-│   │   ├── cooling_potential.npy
-│   │   ├── building_density_30m.tif
-│   │   ├── road_density_30m.tif
-│   │   ├── xgb_model.pkl             # Trained XGBoost model
-│   │   ├── mlp_model.pt              # Trained MLP (PyTorch)
-│   │   ├── mlp_model_full.pkl
-│   │   ├── scaler.pkl                # StandardScaler
-│   │   └── raster_meta.pkl           # Raster metadata for reconstruction
-│   │
-│   └── raw/
-│       ├── gee_exports/
-│       │   ├── dhaka_full_stack_2025.tif          # Landsat 9 multiband composite
-│       │   └── dhaka_ndvi_lst_change_L9_2023_2025.tif  # Validation change raster
-│       └── osm/
-│           ├── dhaka_buildings.gpkg
-│           └── dhaka_roads.gpkg
+│   └── 01 full stack export.js        # Google Earth Engine Landsat 9 export script
 │
 ├── outputs/
-│   ├── figures/                      # Publication figures (TIFF) and diagnostic plots (PNG)
+│   ├── figures/                       # Publication figures (TIFF, 300/600 DPI)
 │   │   ├── Figure_01_study_area_framework.tif
 │   │   ├── Figure_02_dominant_driver_maps.tif
 │   │   ├── Figure_03_disagreement_moran.tif
 │   │   ├── Figure_04_jacobian_sensitivity_maps.tif
 │   │   ├── Figure_05_sensitivity_validation.tif
-│   │   ├── Figure_S1_landsat9_false_colour.tif
-│   │   ├── Figure_S2_xgboost_cv_performance.tif
-│   │   ├── Figure_S3_mlp_training_curves.tif
-│   │   ├── Figure_S4_shap_spatial_maps.tif
-│   │   ├── Figure_S5_cooling_potential.tif
-│   │   ├── Figure_S7_kruskal_wallis_boxplots.tif
-│   │   ├── Figure_S8_sensitivity_subsets.tif
-│   │   ├── Figure_S9_intervention_recommendation.tif
+│   │   ├── Figure_S1 to Figure_S9 (supplementary TIFs)
 │   │   └── [diagnostic PNGs from each notebook]
 │   │
-│   └── maps/                         # GeoTIFF output maps (30 m, UTM Zone 45N)
+│   └── maps/                          # GeoTIFF output maps (30 m, UTM Zone 45N)
 │       ├── dominant_driver_jacobian.tif
 │       ├── dominant_driver_shap.tif
-│       ├── jacobian_NDVI.tif ... jacobian_POP.tif  (11 files)
-│       ├── shap_NDVI.tif ... shap_POP.tif          (11 files)
+│       ├── jacobian_NDVI.tif ... jacobian_POP.tif    (11 files)
+│       ├── shap_NDVI.tif ... shap_POP.tif            (11 files)
 │       ├── cooling_potential_ndvi010.tif
-│       ├── cooling_priority.tif
 │       └── intervention_recommendation.tif
 │
-└── shapefiles/
-    └── Ward/                         # Dhaka City Corporation 86-ward boundary
-        ├── Ward.shp
-        ├── Ward.shx
-        ├── Ward.dbf
-        ├── Ward.prj
-        └── Ward.cpg
+├── shapefiles/
+│   └── Ward/                          # Dhaka City Corporation 86-ward boundary
+│       ├── Ward.shp / .shx / .dbf / .prj / .cpg
+│
+├── README.md
+└── .gitignore
 ```
+
+> **Note:** The `data/` folder (raw GeoTIFF exports, processed NumPy arrays, trained model files) is archived separately on Zenodo due to file size. See the **Data** section below.
 
 ---
 
 ## Analytical Pipeline
 
-The pipeline runs sequentially across nine notebooks. Each notebook saves its outputs to `data/processed/` or `outputs/` for the next notebook to load.
+Each notebook saves outputs to `data/processed/` for the next notebook to load. Run them strictly in order.
 
 ```
 01_osm_preprocessing
@@ -123,26 +83,23 @@ The pipeline runs sequentially across nine notebooks. Each notebook saves its ou
     └─► dhaka_analysis_df.csv, dhaka_analysis_df_scaled.csv,
         spatial_blocks.csv, scaler.pkl
 
-03_model_training
-    └─► xgb_model.pkl, zone_statistics.csv
-
-03b_mlp_training
-    └─► mlp_model.pt, mlp_model_full.pkl, raster_meta.pkl
+03_model_training  +  03b_mlp_training
+    └─► xgb_model.pkl, mlp_model.pt, mlp_model_full.pkl
 
 04_jacobian_computation
-    └─► jacobian_matrix.npy, jacobian_df.csv,
-        dominant_driver_jacobian.npy, jacobian_*.tif
+    └─► jacobian_matrix.npy, dominant_driver_jacobian.npy,
+        jacobian_*.tif (11 maps)
 
 05_shap_computation
-    └─► shap_matrix.npy, shap_df.csv,
-        dominant_driver_shap.npy, shap_*.tif
+    └─► shap_matrix.npy, dominant_driver_shap.npy,
+        shap_*.tif (11 maps)
 
 06_comparison_analysis
     └─► disagreement_map.npy, cooling_potential.npy,
         cooling_potential_ndvi010.tif, intervention_recommendation.tif
 
 07_spatial_analysis
-    └─► zone_statistics.csv (updated), dhaka_validation_df.csv
+    └─► zone_statistics.csv, dhaka_validation_df.csv
 
 08_sensitivity_analysis
     └─► sensitivity_results.csv
@@ -150,21 +107,20 @@ The pipeline runs sequentially across nine notebooks. Each notebook saves its ou
 
 ---
 
-## Methods Summary
+## Methods at a Glance
 
-| Component | Details |
+| Item | Details |
 |---|---|
-| Study area | Dhaka City Corporation, 86 wards, 306.38 km², Bangladesh |
-| Remote sensing | Landsat 9 Collection 2, pre-monsoon median composite (Mar–Jul 2025) |
+| Study area | Dhaka City Corporation, 86 wards, 306.38 km² |
+| Imagery | Landsat 9 Collection 2, pre-monsoon median composite (Mar–Jul 2025) |
 | Resolution | 30 m, UTM Zone 45N (EPSG:32645) |
 | Valid pixels | 338,688 |
-| Predictors | 11 variables: NDVI, MNDWI, BSI, IBI, Albedo, ISF, Dist_Water, GS_Density, BD, RD, POP |
+| Predictors | 11: NDVI, MNDWI, BSI, IBI, Albedo, ISF, Dist_Water, GS_Density, BD, RD, POP |
 | XGBoost CV | Spatial block CV, R² = 0.421, RMSE = 1.958 °C |
 | MLP CV | Spatial block CV, R² = 0.405, RMSE = 1.985 °C |
-| SHAP method | Exact TreeSHAP (XGBoost) |
-| Jacobian method | Backpropagation through MLP in evaluation mode |
-| Disagreement | 76.0% of pixels, Global Moran's I = 0.093 (p = 0.001) |
-| Validation | Same-sensor Landsat 9 ΔLST, 73,868 greening pixels, r = −0.243 |
+| Disagreement | 76.0% of pixels, Moran's I = 0.093 (p = 0.001) |
+| Validation | Same-sensor Landsat 9 ΔLST, n = 73,868, r = −0.243 |
+| Random seed | 42 (all models and splits) |
 
 ---
 
@@ -187,7 +143,7 @@ libpysal
 scikit-optimize
 ```
 
-Install all dependencies:
+Install all at once:
 
 ```bash
 pip install numpy pandas geopandas rasterio scikit-learn xgboost torch shap scipy matplotlib esda libpysal scikit-optimize
@@ -195,45 +151,64 @@ pip install numpy pandas geopandas rasterio scikit-learn xgboost torch shap scip
 
 ---
 
-## Data Sources
+## Data
 
-| Dataset | Source | Resolution |
-|---|---|---|
-| Landsat 9 Collection 2 | USGS via Google Earth Engine | 30 m |
-| WorldPop 2020 population | WorldPop / University of Southampton | 100 m → 30 m |
-| GHS-BUILT-S 2023 | European Commission JRC | 10 m → 30 m |
-| Building footprints | OpenStreetMap | Vector |
-| Road network | OpenStreetMap | Vector |
-| Ward boundaries | Dhaka City Corporation (combined North + South) | Vector |
+Large files (raw GeoTIFFs, NumPy arrays, trained models) are archived on Zenodo:
+
+**https://doi.org/10.5281/zenodo.XXXXXXX**
+
+Download and place the Zenodo files as follows before running the notebooks:
+
+```
+data/
+├── processed/
+│   ├── jacobian_matrix.npy
+│   ├── shap_matrix.npy
+│   ├── dominant_driver_jacobian.npy
+│   ├── dominant_driver_shap.npy
+│   ├── disagreement_map.npy
+│   ├── cooling_potential.npy
+│   ├── dhaka_analysis_df.csv
+│   ├── dhaka_analysis_df_scaled.csv
+│   ├── dhaka_validation_df.csv
+│   ├── spatial_blocks.csv
+│   ├── zone_statistics.csv
+│   ├── sensitivity_results.csv
+│   ├── xgb_model.pkl
+│   ├── mlp_model.pt
+│   ├── scaler.pkl
+│   └── raster_meta.pkl
+│
+└── raw/
+    ├── gee_exports/
+    │   ├── dhaka_full_stack_2025.tif
+    │   └── dhaka_ndvi_lst_change_L9_2023_2025.tif
+    └── osm/
+        ├── dhaka_buildings.gpkg
+        └── dhaka_roads.gpkg
+```
 
 ---
 
 ## How to Reproduce
 
 1. Clone this repository
-2. Install dependencies (see Requirements above)
-3. Run the GEE script (`gee_scripts/02 full stack export.js`) in [Google Earth Engine](https://code.earthengine.google.com/) to export the Landsat 9 feature stack — or use the pre-exported raster in `data/raw/gee_exports/`
-4. Run notebooks **01 through 08** in order
-5. Publication figures are generated by `notebooks/10_publication_figures.ipynb` (separate figure notebook)
+   ```bash
+   git clone https://github.com/akprottay/jsts-dhaka-urban-heat.git
+   ```
+2. Install dependencies
+   ```bash
+   pip install numpy pandas geopandas rasterio scikit-learn xgboost torch shap scipy matplotlib esda libpysal scikit-optimize
+   ```
+3. Download the data archive from Zenodo and place files as shown above
+4. Run the GEE script (`gee_scripts/01 full stack export.js`) in [Google Earth Engine](https://code.earthengine.google.com/) — or skip this step if using the pre-exported raster from Zenodo
+5. Run notebooks **01 through 08** in order
 
 ---
 
-## Outputs Description
+## Feature Index Reference
 
-### GeoTIFF Maps (`outputs/maps/`)
-
-All maps are in **UTM Zone 45N (EPSG:32645)**, 30 m resolution, covering the DCC extent.
-
-| File | Description |
-|---|---|
-| `dominant_driver_jacobian.tif` | Integer raster: index of dominant Jacobian driver per pixel (0–10, corresponding to FEATS list) |
-| `dominant_driver_shap.tif` | Integer raster: index of dominant SHAP driver per pixel |
-| `jacobian_{FEAT}.tif` | Float raster: dLST/dXi (°C per standardised unit) for each of 11 features |
-| `shap_{FEAT}.tif` | Float raster: SHAP value (°C contribution) for each of 11 features |
-| `cooling_potential_ndvi010.tif` | Float raster: predicted ΔLST for NDVI +0.10 units |
-| `intervention_recommendation.tif` | Integer raster: recommended intervention zone per pixel |
-
-### Feature Index Reference
+The dominant driver rasters (`dominant_driver_jacobian.tif`, `dominant_driver_shap.tif`) store integer values 0–10 corresponding to:
 
 | Index | Feature | Description |
 |---|---|---|
@@ -244,7 +219,7 @@ All maps are in **UTM Zone 45N (EPSG:32645)**, 30 m resolution, covering the DCC
 | 4 | Albedo | Broadband Shortwave Albedo |
 | 5 | ISF | Impervious Surface Fraction (GHS-BUILT-S) |
 | 6 | Dist_Water | Distance to Nearest Water Body |
-| 7 | GS_Density | Greenspace Density (NDVI > 0.3 within 150 m) |
+| 7 | GS_Density | Greenspace Density (NDVI > 0.3, 150 m radius) |
 | 8 | BD | Building Density (OpenStreetMap) |
 | 9 | RD | Road Density (OpenStreetMap) |
 | 10 | POP | Population Density (WorldPop 2020) |
@@ -255,20 +230,18 @@ All maps are in **UTM Zone 45N (EPSG:32645)**, 30 m resolution, covering the DCC
 
 > Prottay, A. K. (under review). Spatial Heterogeneity of Urban Thermal Sensitivity: A Jacobian-Based Comparison with TreeSHAP Attribution in Dhaka City Corporation, Bangladesh. *Environmental Research Letters*.
 
-This repository will be updated with the full citation, DOI, and any revisions following peer review.
+This repository and citation will be updated with the full DOI upon acceptance.
 
 ---
 
 ## License
 
-This repository is released under the [MIT License](LICENSE). You are free to use, adapt, and build upon this work with attribution.
+Released under the [MIT License](LICENSE). Free to use, adapt, and build upon with attribution.
 
 ---
 
 ## Contact
 
-Ahad Kanak Prottay  
-Urban and Rural Planning Discipline  
-Khulna University, Khulna 9208, Bangladesh  
-murp250410@ku.ac.bd  
-[https://orcid.org/0009-0000-6265-5190](https://orcid.org/0009-0000-6265-5190)
+**Ahad Kanak Prottay**
+Urban and Rural Planning Discipline, Khulna University, Khulna 9208, Bangladesh
+murp250410@ku.ac.bd | [ORCID: 0009-0000-6265-5190](https://orcid.org/0009-0000-6265-5190)
